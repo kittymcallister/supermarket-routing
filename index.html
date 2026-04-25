@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- basic document setup -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Supermarket Route Optimiser</title>
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- top title area -->
+    <header class="app-header">
+        <h1>Supermarket Route Optimiser</h1>
+        <p>Dynamic route simulation for supermarket order picking.</p>
+    </header>
+
+    <!-- main three-column application layout -->
+    <main class="app-layout">
+
+        <!-- left panel: user controls for configuring the simulation -->
+        <aside class="panel controls-panel">
+            <div class="controls-panel-inner">
+                <h2>Simulation Controls</h2>
+
+                <!-- chooses which store layout is rendered -->
+                <label for="layoutSelect">Layout</label>
+                <select id="layoutSelect">
+                    <option value="small">Small Layout</option>
+                    <option value="large">Large Layout</option>
+                </select>
+
+                <!-- chooses which pathfinding mode to use -->
+                <label for="algorithmSelect">Algorithm</label>
+                <select id="algorithmSelect">
+                    <option value="dijkstra">Dijkstra</option>
+                    <option value="astar">A*</option>
+                    <option value="compare">Compare Dijkstra vs A*</option>
+                </select>
+
+                <!-- filters generated products by trolley temperature type -->
+                <label for="temperatureSelect">Trolley Temperature</label>
+                <select id="temperatureSelect">
+                    <option value="ambient">Ambient</option>
+                    <option value="chilled">Chilled</option>
+                    <option value="frozen">Frozen</option>
+                </select>
+
+                <!-- controls how many tray/customer orders are generated -->
+                <label for="trayCountInput">Number of Trays</label>
+                <input id="trayCountInput" type="number" min="1" max="6" value="3">
+
+                <!-- normal or congested scenario -->
+                <label for="scenarioSelect">Route Scenario</label>
+                <select id="scenarioSelect">
+                    <option value="normal">Normal</option>
+                    <option value="congested">Congested</option>
+                </select>
+
+                <!-- explains what congestion and comparison mode do -->
+                <small class="helper-text">
+                    Congested aisles increase movement cost and may change the route.
+                    In compare mode, both algorithms run on the same orders and the same layout.
+                </small>
+
+                <!-- main actions for the simulation -->
+                <div class="button-group">
+                    <button id="generateOrdersBtn">Generate Orders</button>
+                    <button id="computeRouteBtn">Compute Route</button>
+                    <button id="resetBtn">Reset</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- centre panel: svg supermarket visualisation -->
+        <section class="panel store-panel">
+            <h2>Store Layout</h2>
+
+            <!-- svg is populated dynamically by render.js -->
+            <div id="storeContainer">
+                <svg id="storeSvg" aria-label="Supermarket layout"></svg>
+            </div>
+        </section>
+
+        <!-- right panel: outputs from the current simulation -->
+        <aside class="panel info-panel">
+
+            <!-- calculated performance metrics -->
+            <section class="info-section metrics-section">
+                <h2>Metrics</h2>
+                <div id="metricsContainer">
+                    <p>No route computed yet.</p>
+                </div>
+            </section>
+
+            <!-- ordered list of pick stops after route calculation -->
+            <section class="info-section pick-sequence-section">
+                <h2>Pick Sequence</h2>
+                <div id="pickSequenceContainer">
+                    <p>No pick sequence yet.</p>
+                </div>
+            </section>
+
+            <!-- generated customer/tray orders -->
+            <section class="info-section tray-section">
+                <h2>Tray Orders</h2>
+                <div id="trayOrdersContainer"></div>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <!-- loads the main application logic as an ES module -->
+    <script type="module" src="js/app.js"></script>
+
+    <!-- project footer -->
+    <footer>
+        <small>Kitty McAllister, Supermarket Routing, 2026</small>
+    </footer>
+
+</body>
+</html>
