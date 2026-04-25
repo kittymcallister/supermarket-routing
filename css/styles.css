@@ -451,21 +451,41 @@ body {
     margin-bottom: 0;
 }
 
-/* pick-rate band colours used to visually classify performance */
+/* pick-rate band colours used to visually classify performance on left border */
 .metric-band-red {
     border-left-color: #fb7185;
 }
-
 .metric-band-orange {
     border-left-color: #ff4fd8;
 }
-
 .metric-band-green {
     border-left-color: #6c7cff;
 }
-
 .metric-band-blue {
     border-left-color: #6c7cff;
+}
+
+/* pick-rate band colours used to visually classify performance better */
+.pick-rate-label {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.pick-rate-red {
+    background: rgba(251, 113, 133, 0.15);
+    color: #fb7185;
+}
+.pick-rate-orange {
+    background: rgba(255, 79, 216, 0.15);
+    color: #ff4fd8;
+}
+.pick-rate-green {
+    background: rgba(108, 124, 255, 0.15);
+    color: #6c7cff;
+}
+.pick-rate-blue {
+    background: rgba(108, 124, 255, 0.15);
+    color: #6c7cff;
 }
 
 /* ------------------------------

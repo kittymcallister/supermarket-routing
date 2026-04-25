@@ -1,8 +1,8 @@
 // calculates route and picking performance metrics for the simulation
 
 // timing assumptions used to convert movement + picking into time
-const SECONDS_PER_STEP = 1;
-const SECONDS_PER_PICK = 8;
+const SECONDS_PER_STEP = 2;
+const SECONDS_PER_PICK = 15;
 
 // calculates all route metrics for a completed route
 export function calculateRouteMetrics(layout, trayOrders, orderedStops, pathSegments, computationTimeMs = 0) {
@@ -81,17 +81,14 @@ function getTotalTravelCost(layout, pathSegments) {
 // assigns a performance band based on pick rate
 // used for visual feedback in the UI
 function getPickRateBand(pickRate) {
-    if (pickRate < 170) {
+    if (pickRate < 150) {
         return "red";
     }
-
-    if (pickRate <= 184) {
+    if (pickRate <= 165) {
         return "orange";
     }
-
-    if (pickRate <= 190) {
+    if (pickRate <= 180) {
         return "green";
     }
-
     return "blue";
 }

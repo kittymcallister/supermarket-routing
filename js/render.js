@@ -384,12 +384,16 @@ export function renderMetrics(metrics) {
 
     card.innerHTML = `
         <p><strong>Algorithm:</strong> ${metrics.algorithmLabel}</p>
+        <p><strong>Pick Rate:</strong> 
+            <span class="pick-rate-label pick-rate-${metrics.pickRateBand}">
+                ${metrics.pickRateItemsPerHour.toFixed(1)} items/hour
+            </span>
+        </p>
         <p><strong>Total Items:</strong> ${metrics.totalItems}</p>
         <p><strong>Unique Stops:</strong> ${metrics.uniqueStops}</p>
         <p><strong>Total Steps:</strong> ${metrics.totalSteps}</p>
         <p><strong>Total Travel Cost:</strong> ${metrics.totalTravelCost.toFixed(1)}</p>
         <p><strong>Total Time:</strong> ${metrics.totalTimeSeconds.toFixed(1)}s</p>
-        <p><strong>Pick Rate:</strong> ${metrics.pickRateItemsPerHour.toFixed(1)} items/hour</p>
         <p><strong>Compute Time:</strong> ${metrics.computationTimeMs.toFixed(2)} ms</p>
     `;
 
