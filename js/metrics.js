@@ -2,7 +2,7 @@
 
 // timing assumptions used to convert movement + picking into time
 const SECONDS_PER_STEP = 2;
-const SECONDS_PER_PICK = 15;
+const SECONDS_PER_PICK = 12;
 
 // calculates all route metrics for a completed route
 export function calculateRouteMetrics(layout, trayOrders, orderedStops, pathSegments, computationTimeMs = 0) {

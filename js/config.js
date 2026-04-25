@@ -26,6 +26,6 @@ export const PICK_RATE_BANDS = {
 
 // timing assumptions used to estimate performance
 export const TIMING = {
-    secondsPerStep: 1.0,
-    secondsPerPick: 8.0
+    secondsPerStep: 2,
+    secondsPerPick: 12
 };
